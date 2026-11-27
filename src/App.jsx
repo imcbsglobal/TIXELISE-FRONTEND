@@ -26,6 +26,7 @@ import StaffReport from './pages/tenant/StaffReport'
 import AgentReport from './pages/tenant/AgentReport'
 import Audit from './pages/tenant/Audit'
 import Developer from './pages/tenant/Developer'
+import ResetPassword from './pages/tenant/ResetPassword'
 
 function RequireRole({ role, children }) {
   const session = getSession()
@@ -85,6 +86,7 @@ export default function App() {
       <Route path="/tenant/event-venues" element={<TenantPage><EventVenues /></TenantPage>} />
       <Route path="/tenant/assignments" element={<TenantPage><Assignments /></TenantPage>} />
       <Route path="/tenant/company" element={<TenantPage><Company /></TenantPage>} />
+      <Route path="/tenant/reset-password" element={<TenantPage><ResetPassword /></TenantPage>} />
       <Route path="/tenant/tax-master" element={<TenantPage><TaxMaster /></TenantPage>} />
       <Route path="/tenant/ticket-print" element={<TenantPage><TicketPrint /></TenantPage>} />
       <Route path="/tenant/sales" element={<TenantPage><Sales /></TenantPage>} />

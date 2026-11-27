@@ -9,6 +9,7 @@ import {
   Database,
   LayoutDashboard,
   LogOut,
+  KeyRound,
   MapPin,
   Percent,
   Printer,
@@ -175,6 +176,9 @@ export default function AppShell({ children }) {
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate('/tenant/company')}>
                   <Building2 className="h-4 w-4 shrink-0 text-muted-foreground" /> Company setup
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate('/tenant/reset-password')}>
+                  <KeyRound className="h-4 w-4 shrink-0 text-muted-foreground" /> Reset password
                 </DropdownMenuItem>
                 {/* Tenant-only, and deliberately last: emptying an organization's
                     history is a development tool, not day-to-day work. */}
