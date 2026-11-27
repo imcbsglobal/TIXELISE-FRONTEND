@@ -300,7 +300,7 @@ export default function Tenants() {
 
   async function handleDeleteTenant() {
     if (!deleteConfirm) return
-    if (deleteCode.trim().toUpperCase() !== deleteConfirm.code) {
+    if (deleteCode.trim().toUpperCase() !== deleteConfirm.code.trim().toUpperCase()) {
       setDetailError('Tenant code did not match. Deletion cancelled.')
       return
     }
@@ -688,7 +688,7 @@ export default function Tenants() {
             <Field label={`Type "${deleteConfirm.code}" to confirm`}>
               <input
                 value={deleteCode}
-                onChange={(e) => setDeleteCode(e.target.value.toUpperCase())}
+                onChange={(e) => setDeleteCode(e.target.value)}
                 placeholder={deleteConfirm.code}
                 autoFocus
               />
@@ -700,7 +700,10 @@ export default function Tenants() {
               <button
                 type="button"
  className="btn btn-danger"
-                disabled={deleting || deleteCode.trim().toUpperCase() !== deleteConfirm.code}
+                disabled={
+                  deleting ||
+                  deleteCode.trim().toUpperCase() !== deleteConfirm.code.trim().toUpperCase()
+                }
                 onClick={handleDeleteTenant}
               >
                 {deleting ? 'Deleting…' : 'Delete permanently'}
