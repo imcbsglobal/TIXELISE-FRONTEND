@@ -490,7 +490,33 @@ export default function ManualTickets() {
     const sales = []
 
     try {
-      for (const group of groups) {
+      if (groups.length > 1) {
+        const batchKey = '__batch__'
+        let idempotencyKey = idempotencyRef.current.get(batchKey)
+        if (!idempotencyKey) {
+          idempotencyKey = newIdempotencyKey()
+          idempotencyRef.current.set(batchKey, idempotencyKey)
+        }
+
+        try {
+          const result = await api.post('/admin/tickets/manual-batch/', {
+            sales: groups.map((group) => ({
+              event: Number(group.event.id),
+              staff: staffId === SELF ? null : Number(staffId),
+              agent: agentId === NO_AGENT ? null : Number(agentId),
+              items: group.items,
+            })),
+            idempotency_key: idempotencyKey,
+          })
+          idempotencyRef.current.delete(batchKey)
+          sales.push(...(result.sales || []))
+        } catch (err) {
+          if (err.status < 500) idempotencyRef.current.delete(batchKey)
+          setError(err.message)
+          return
+        }
+      } else {
+        const group = groups[0]
         const eventId = String(group.event.id)
         let idempotencyKey = idempotencyRef.current.get(eventId)
         if (!idempotencyKey) {
@@ -509,14 +535,8 @@ export default function ManualTickets() {
           idempotencyRef.current.delete(eventId)
           sales.push(result)
         } catch (err) {
-          if (sales.length === 0) {
-            setError(`${group.event.code} — ${group.event.name}: ${err.message}`)
-            return
-          }
-          setIssued({
-            sales,
-            failures: [{ event: group.event, message: err.message }],
-          })
+          if (err.status < 500) idempotencyRef.current.delete(eventId)
+          setError(`${group.event.code} — ${group.event.name}: ${err.message}`)
           return
         }
       }
