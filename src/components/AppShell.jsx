@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Code2,
   Database,
+  Layers,
   LayoutDashboard,
   LogOut,
   KeyRound,
@@ -73,6 +74,7 @@ const NAVS = {
           { to: '/tenant/reports/agents', label: 'Agent report', icon: UserCheck },
           { to: '/tenant/sales', label: 'Sales', icon: Receipt },
           { to: '/tenant/tickets', label: 'Tickets', icon: Ticket },
+          { to: '/tenant/reports/batches', label: 'Batches', icon: Layers },
           { to: '/tenant/audit', label: 'Audit log', icon: ClipboardList },
         ],
       },
@@ -112,6 +114,7 @@ const TITLES = {
   '/tenant/reports': 'Overview',
   '/tenant/reports/staff': 'Staff report',
   '/tenant/reports/agents': 'Agent report',
+  '/tenant/reports/batches': 'Batches',
   '/tenant/audit': 'Audit log',
 }
 

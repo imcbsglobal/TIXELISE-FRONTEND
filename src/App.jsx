@@ -24,6 +24,7 @@ import ManualTickets from './pages/tenant/ManualTickets'
 import Reports from './pages/tenant/Reports'
 import StaffReport from './pages/tenant/StaffReport'
 import AgentReport from './pages/tenant/AgentReport'
+import Batches from './pages/tenant/Batches'
 import Audit from './pages/tenant/Audit'
 import Developer from './pages/tenant/Developer'
 import ResetPassword from './pages/tenant/ResetPassword'
@@ -95,6 +96,7 @@ export default function App() {
       <Route path="/tenant/reports" element={<TenantPage><Reports /></TenantPage>} />
       <Route path="/tenant/reports/staff" element={<TenantPage><StaffReport /></TenantPage>} />
       <Route path="/tenant/reports/agents" element={<TenantPage><AgentReport /></TenantPage>} />
+      <Route path="/tenant/reports/batches" element={<TenantPage><Batches /></TenantPage>} />
       <Route path="/tenant/audit" element={<TenantPage><Audit /></TenantPage>} />
       <Route path="/tenant/developer" element={<TenantPage><Developer /></TenantPage>} />
 
