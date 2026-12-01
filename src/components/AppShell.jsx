@@ -25,6 +25,7 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom'
 import { loginRouteForRole, logout } from '../auth'
 import { getSession } from '../session'
+import FirstLoginHint from '@/components/FirstLoginHint'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -156,16 +157,19 @@ export default function AppShell({ children }) {
               alt="Tixelise"
               className="h-7 w-auto md:h-8"
             />
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label="Open account menu"
-                title="Account menu"
-                className="group grid h-7 w-7 shrink-0 place-items-center rounded-[8px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none data-[state=open]:bg-muted data-[state=open]:text-foreground"
-              >
-                <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
-              </button>
-            </DropdownMenuTrigger>
+            <div className="relative">
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Open account menu"
+                  title="Account menu"
+                  className="group grid h-7 w-7 shrink-0 place-items-center rounded-[8px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none data-[state=open]:bg-muted data-[state=open]:text-foreground"
+                >
+                  <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+                </button>
+              </DropdownMenuTrigger>
+              {isTenant ? <FirstLoginHint session={session} /> : null}
+            </div>
           </div>
 
           <DropdownMenuContent align="start" className="w-60">

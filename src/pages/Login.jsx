@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { homeFor, login } from '../auth'
+import { queueFirstLoginHint } from '../components/FirstLoginHint'
 import { getSession } from '../session'
 
 function MailIcon() {
@@ -44,6 +45,7 @@ export default function Login() {
     setLoading(true)
     try {
       const data = await login({ username, password, tenantCode })
+      queueFirstLoginHint({ username, role: data.role, tenant: data.tenant })
       navigate(homeFor(data.role), { replace: true })
     } catch (err) {
       setError(err.message || 'Login failed.')
