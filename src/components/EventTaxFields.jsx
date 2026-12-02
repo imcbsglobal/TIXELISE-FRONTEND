@@ -109,7 +109,7 @@ export function EventTaxFields({
                 <p className="text-xs font-semibold text-destructive">{taxRecordsError}</p>
               ) : null}
               {!taxRecordsLoading && !taxRecordsError && taxRecords.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No active tax records with a positive rate are available.</p>
+                <p className="text-xs text-muted-foreground">No active tax records are available.</p>
               ) : null}
             </Field>
           </div>

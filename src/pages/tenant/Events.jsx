@@ -82,7 +82,7 @@ function eventTaxOptions(india, other) {
       (row) =>
         String(row.status || '').toUpperCase() === 'ACTIVE' &&
         Number.isFinite(Number(row.rate)) &&
-        Number(row.rate) > 0 &&
+        Number(row.rate) >= 0 &&
         Number(row.rate) <= 100,
     )
     .map((row) => ({

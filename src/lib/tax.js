@@ -19,8 +19,8 @@ export function validateEventTax({
   const rate = Number(rateText)
   if (!rateText || !Number.isFinite(rate)) {
     errors.tax_rate = 'Enter a tax percentage.'
-  } else if (rate <= 0 || rate > 100) {
-    errors.tax_rate = 'Tax percentage must be greater than 0 and at most 100.'
+  } else if (rate < 0 || rate > 100) {
+    errors.tax_rate = 'Tax percentage must be between 0 and 100.'
   }
 
   const hsn = String(hsnCode ?? hsn_code ?? '').trim()

@@ -1,4 +1,4 @@
-import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '@/api'
 import { Alert } from '@/components/ui/alert'
@@ -9,7 +9,6 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { EmptyRow, LoadingRow, PageHead, Pager, RefreshButton, SearchInput } from '@/components/ui/page'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 // Tax records live in the central tax master, not in Tixelise. This page edits
@@ -538,12 +537,6 @@ export default function TaxMaster() {
                 Ticket sales
               </p>
               <h2 className="mt-1 font-display text-lg font-extrabold">Company ticket tax</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                This is the company default. Events that use “Use company tax setting” charge this
-                rate; events with their own tax settings override it. Sale lines and reports keep
-                the taxable amount and the tax separate, and each past sale keeps the rate it was
-                sold at.
-              </p>
             </div>
             <div className="flex items-center gap-3 rounded-[13px] border border-input bg-background px-4 py-3">
               <div>
@@ -574,40 +567,6 @@ export default function TaxMaster() {
             </Alert>
           ) : null}
 
-          <div className="mt-5 flex flex-wrap items-end gap-4">
-            <div className="min-w-[260px] flex-1">
-              <Field label="Tax record">
-                <Select value={selectedTaxId} onValueChange={selectTax} disabled={taxSaving}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a tax record" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {activeRows.length === 0 ? (
-                      <SelectItem value="__none" disabled>
-                        No active tax records yet
-                      </SelectItem>
-                    ) : (
-                      activeRows.map((row) => (
-                        <SelectItem key={`${row.scheme}:${row.id}`} value={`${row.scheme}:${row.id}`}>
-                          {row.code} — {row.name} ({row.scheme === 'india' ? rateText(row.gst) : rateText(row.tax)})
-                        </SelectItem>
-                      ))
-                    )}
-                  </SelectContent>
-                </Select>
-              </Field>
-            </div>
-
-            <Button
-              variant="outline"
-              className="mb-0.5"
-              onClick={refreshTaxSetting}
-              disabled={taxSaving || !taxSetting?.tax_master_id}
-            >
-              <RefreshCw className="h-4 w-4" /> Refresh from master
-            </Button>
-          </div>
-
           {taxSetting?.configured ? (
             <p className="mt-4 text-sm text-muted-foreground">
               Company default:{' '}
@@ -625,8 +584,7 @@ export default function TaxMaster() {
             </p>
           ) : (
             <p className="mt-4 text-sm text-muted-foreground">
-              No company tax is configured yet. Select a record above and enable tax, or set tax
-              directly on an event.
+              No company tax is configured yet. Set tax directly on an event.
             </p>
           )}
         </CardContent>
